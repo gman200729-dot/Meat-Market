@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kostas Meat Market is a Greek-inspired neighborhood meat market offering fresh cuts, marinated meats, family packs, catering orders, and premium butcher counter service." />
+  <meta name="theme-color" content="#0d5eaf" />
+  <title>Kostas Meat Market | Greek Meat Market</title>
+  <style>
+    :root {
+      --charcoal: #06111f;
+      --charcoal-2: #0a1f38;
+      --charcoal-3: #12355b;
+      --red: #0d5eaf;
+      --red-2: #2f80d1;
+      --cream: #f4fbff;
+      --white: #ffffff;
+      --muted: #c7d7ea;
+      --line: rgba(255, 255, 255, 0.18);
+      --glass: rgba(255, 255, 255, 0.1);
+      --shadow: 0 28px 80px rgba(2, 18, 36, 0.42);
+      --radius: 8px;
+      --max: 1180px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--charcoal);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 9%, rgba(47, 128, 209, .26), transparent 30rem),
+        linear-gradient(180deg, #06111f 0%, #0a1f38 45%, #f5fbff 190%);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      background: #06111f;
+      transition: opacity .7s var(--ease), visibility .7s var(--ease);
+    }
+
+    .loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-mark {
+      display: grid;
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .loader-ring {
+      width: 76px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-top-color: var(--red-2);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      position: relative;
+    }
+
+    .loader-ring::after {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #ffffff);
+      box-shadow: 0 0 38px rgba(47, 128, 209, .38);
+    }
+
+    .loader-text {
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(6, 17, 31, .62);
+      backdrop-filter: blur(18px);
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(6, 17, 31, .9);
+      box-shadow: 0 16px 40px rgba(2, 18, 36, .28);
+    }
+
+    .site-header::after,
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background:
+        linear-gradient(90deg, var(--red) 25%, transparent 25% 50%, var(--red) 50% 75%, transparent 75%) 0 0 / 28px 4px repeat-x;
+      opacity: .9;
+    }
+
+    .site-header::after {
+      bottom: 0;
+    }
+
+    .nav {
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffffff, var(--red-2));
+      box-shadow: 0 10px 28px rgba(47, 128, 209, .36);
+      flex: 0 0 auto;
+      color: var(--charcoal);
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--charcoal);
+      stroke-width: 2;
+    }
+
+    .brand span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(255, 255, 255, .78);
+      font-size: .92rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 2px;
+      background: var(--red-2);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--glass);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: var(--white);
+      font-weight: 800;
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateZ(0);
+      transition: transform .28s var(--ease), border-color .28s ease, background .28s ease, box-shadow .28s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, .28) 45%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform .65s var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .32);
+    }
+
+    .btn:hover::before {
+      transform: translateX(130%);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-2), var(--red));
+      border-color: rgba(255, 255, 255, .08);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .2);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 130px 0 66px;
+    }
+
+    .hero-media,
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+    }
+
+    .hero-slide {
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.08);
+      animation: heroCycle 24s infinite;
+    }
+
+    .hero-slide:nth-child(1) {
+      background-image: url("https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=2200&q=82");
+      animation-delay: 0s;
+    }
+
+    .hero-slide:nth-child(2) {
+      background-image: url("https://images.unsplash.com/photo-1628268909376-e8c44bb3153f?auto=format&fit=crop&w=2200&q=82");
+      animation-delay: 6s;
+    }
+
+    .hero-slide:nth-child(3) {
+      background-image: url("https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=2200&q=82");
+      animation-delay: 12s;
+    }
+
+    .hero-slide:nth-child(4) {
+      background-image: url("https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=2200&q=82");
+      animation-delay: 18s;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(4, 15, 29, .94) 0%, rgba(4, 24, 48, .72) 44%, rgba(4, 24, 48, .28) 100%),
+        linear-gradient(0deg, rgba(6, 17, 31, .92) 0%, rgba(13, 94, 175, .18) 55%, rgba(6, 17, 31, .76) 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: linear-gradient(90deg, black 0%, transparent 72%);
+      opacity: .42;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      width: min(760px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--cream);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 2px;
+      background: var(--red-2);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.1rem, 8.4vw, 7.6rem);
+      max-width: 850px;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+
+    .lead {
+      max-width: 680px;
+      color: rgba(255, 255, 255, .82);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-panel {
+      width: min(100%, 930px);
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel > div {
+      padding: clamp(20px, 3vw, 30px);
+      background: rgba(17, 17, 17, .48);
+    }
+
+    .market-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: rgba(255, 255, 255, .82);
+      font-size: .86rem;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .panel-kicker {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      margin-top: 8px;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-weight: 850;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      right: max(24px, calc((100vw - var(--max)) / 2));
+      bottom: 42px;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      color: rgba(255, 255, 255, .62);
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue span:last-child {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(var(--red-2), transparent);
+      animation: pulseLine 1.6s ease-in-out infinite;
+    }
+
+    section {
+      position: relative;
+      padding: clamp(76px, 9vw, 128px) 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, .58fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      color: var(--red-2);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2,
+    .cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      text-wrap: balance;
+    }
+
+    .section-copy {
+      color: rgba(255, 255, 255, .66);
+      font-size: 1.02rem;
+    }
+
+    .stats {
+      background: #f7fbff;
+      border-block: 1px solid rgba(255, 255, 255, .08);
+      padding: 46px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .stat {
+      min-height: 170px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(224, 240, 255, .76)),
+        #ffffff;
+      color: var(--charcoal);
+    }
+
+    .stat-number {
+      font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      color: #38536f;
+      font-size: .88rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .services {
+      overflow: hidden;
+    }
+
+    .services::before,
+    .products::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(180deg, transparent, black 20%, transparent);
+      opacity: .6;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card,
+    .feature-card,
+    .testimonial-card,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .035));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+    }
+
+    .service-card {
+      min-height: 285px;
+      position: relative;
+      padding: 28px;
+      overflow: hidden;
+      transition: transform .35s var(--ease), border-color .35s ease, background .35s ease;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -80px auto;
+      width: 150px;
+      height: 150px;
+      background: rgba(47, 128, 209, .2);
+      filter: blur(8px);
+      transform: rotate(24deg);
+      transition: transform .45s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(47, 128, 209, .62);
+      background: linear-gradient(145deg, rgba(47, 128, 209, .2), rgba(255, 255, 255, .08));
+    }
+
+    .service-card:hover::after {
+      transform: translate(-16px, -16px) rotate(24deg);
+    }
+
+    .icon-box {
+      width: 54px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(47, 128, 209, .26);
+      color: var(--white);
+    }
+
+    .icon-box svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card h3,
+    .feature-card h3,
+    .product-card h3,
+    .step h3 {
+      margin-bottom: 12px;
+      font-size: 1.28rem;
+    }
+
+    .service-card p,
+    .feature-card p,
+    .product-card p,
+    .step p,
+    .testimonial-card p {
+      color: rgba(255, 255, 255, .66);
+    }
+
+    .why {
+      background:
+        linear-gradient(180deg, rgba(47, 128, 209, .16), transparent 34%),
+        #07182b;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      counter-reset: feature;
+    }
+
+    .feature-card {
+      position: relative;
+      padding: 28px 28px 28px 92px;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      counter-increment: feature;
+      content: "0" counter(feature);
+      position: absolute;
+      left: 26px;
+      top: 28px;
+      width: 44px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--red);
+      font-weight: 900;
+    }
+
+    .products {
+      background: #f5fbff;
+      color: var(--charcoal);
+    }
+
+    .products .section-copy {
+      color: rgba(6, 17, 31, .68);
+    }
+
+    .products .product-card p {
+      color: rgba(255, 255, 255, .76);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      min-height: 440px;
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #181818;
+      isolation: isolate;
+      box-shadow: var(--shadow);
+    }
+
+    .product-card img {
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+      filter: saturate(.95) contrast(1.02);
+      transition: transform .7s var(--ease), filter .7s var(--ease);
+    }
+
+    .product-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, .84) 100%);
+    }
+
+    .product-body {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      padding: 24px;
+      transform: translateY(18px);
+      transition: transform .38s var(--ease);
+    }
+
+    .product-tag {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(13, 94, 175, .9);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.08) contrast(1.08);
+    }
+
+    .product-card:hover .product-body {
+      transform: translateY(0);
+    }
+
+    .process {
+      background: #07182b;
+      overflow: hidden;
+    }
+
+    .process-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      padding-top: 28px;
+    }
+
+    .process-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 60px;
+      height: 2px;
+      background: rgba(255, 255, 255, .12);
+      overflow: hidden;
+    }
+
+    .process-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--red-2), transparent);
+      animation: travel 3s linear infinite;
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      padding-top: 88px;
+    }
+
+    .step-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 66px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--red-2), var(--red));
+      box-shadow: 0 14px 40px rgba(47, 128, 209, .34);
+      font-weight: 900;
+    }
+
+    .testimonials {
+      background:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        #0a1f38;
+      background-size: 70px 70px;
+    }
+
+    .testimonial-wrap {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      min-height: 310px;
+    }
+
+    .testimonial-card {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      gap: 22px;
+      padding: clamp(28px, 5vw, 54px);
+      opacity: 0;
+      transform: translateY(18px) scale(.98);
+      transition: opacity .55s var(--ease), transform .55s var(--ease);
+      pointer-events: none;
+    }
+
+    .testimonial-card.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .testimonial-quote {
+      font-size: clamp(1.4rem, 3.5vw, 2.35rem);
+      line-height: 1.18;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .testimonial-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .avatar {
+      width: 46px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-2), #ffffff);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .testimonial-dots button {
+      width: 34px;
+      height: 4px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .24);
+      cursor: pointer;
+      transition: background .25s ease, width .25s ease;
+    }
+
+    .testimonial-dots button.is-active {
+      width: 54px;
+      background: var(--red-2);
+    }
+
+    .cta {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background-image:
+        linear-gradient(90deg, rgba(4, 15, 29, .88), rgba(13, 94, 175, .48)),
+        url("https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=2200&q=82");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    .cta .container {
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+    }
+
+    .cta p {
+      max-width: 640px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 1.12rem;
+    }
+
+    .contact {
+      background: #07182b;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 30px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: center;
+      color: rgba(255, 255, 255, .76);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item .icon-box {
+      width: 44px;
+      margin: 0;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: rgba(255, 255, 255, .7);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .07);
+      color: var(--white);
+      outline: 0;
+      padding: 14px 15px;
+      transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    textarea {
+      min-height: 144px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(47, 128, 209, .82);
+      background: rgba(255, 255, 255, .1);
+      box-shadow: 0 0 0 4px rgba(47, 128, 209, .16);
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      position: relative;
+      background: #06111f;
+      padding: 34px 0;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+      color: rgba(255, 255, 255, .68);
+      font-size: .9rem;
+    }
+
+    .footer-links,
+    .social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social {
+      justify-content: end;
+    }
+
+    .social a {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .05);
+      transition: transform .25s var(--ease), background .25s ease;
+    }
+
+    .social a:hover {
+      transform: translateY(-3px);
+      background: var(--red);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .reveal.zoom {
+      transform: translateY(18px) scale(.96);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .parallax {
+      will-change: transform;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes heroCycle {
+      0% {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+      7%,
+      25% {
+        opacity: 1;
+      }
+      32%,
+      100% {
+        opacity: 0;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulseLine {
+      0%,
+      100% {
+        transform: scaleY(.35);
+        opacity: .4;
+      }
+      50% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes travel {
+      from {
+        transform: translateX(-100%);
+      }
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        position: fixed;
+        left: 20px;
+        right: 20px;
+        top: 88px;
+        display: grid;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(15, 15, 15, .96);
+        backdrop-filter: blur(18px);
+        overflow: hidden;
+        transform: translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform .28s var(--ease), opacity .28s ease;
+      }
+
+      .nav-links.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        padding: 16px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .menu-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .hero-panel,
+      .section-head,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid,
+      .card-grid,
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-track {
+        grid-template-columns: 1fr;
+      }
+
+      .process-line {
+        left: 32px;
+        right: auto;
+        top: 28px;
+        bottom: 0;
+        width: 2px;
+        height: auto;
+      }
+
+      .process-line::after {
+        background: linear-gradient(180deg, transparent, var(--red-2), transparent);
+        animation-name: travelY;
+      }
+
+      @keyframes travelY {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          transform: translateY(100%);
+        }
+      }
+
+      .step {
+        padding: 0 0 22px 92px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container,
+      .nav {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .brand span:last-child {
+        max-width: 190px;
+      }
+
+      .hero {
+        padding-top: 112px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      .stats-grid,
+      .card-grid,
+      .feature-grid,
+      .product-grid,
+      .form,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        min-height: 136px;
+      }
+
+      .feature-card {
+        padding-left: 28px;
+        padding-top: 86px;
+      }
+
+      .contact-card {
+        width: 100%;
+        padding: 22px;
+      }
+
+      .product-card,
+      .product-card img {
+        min-height: 360px;
+      }
+
+      .testimonial-wrap {
+        min-height: 420px;
+      }
+
+      .cta {
+        min-height: 420px;
+        background-attachment: scroll;
+      }
+
+      .footer-links,
+      .social {
+        justify-content: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" aria-label="Loading website">
+    <div class="loader-mark">
+      <div class="loader-ring" aria-hidden="true"></div>
+      <p class="loader-text">Preparing the market</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Kostas Meat Market home">
+        <span class="brand-mark" aria-hidden="true">
+          KM
+        </span>
+        <span>Kostas Meat Market</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media parallax" data-speed="0.16" aria-hidden="true">
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+        <div class="hero-slide"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow reveal">Greek-inspired neighborhood butcher</p>
+          <h1 class="reveal" style="--delay:.08s">Meats for Greeks</h1>
+          <p class="lead reveal" style="--delay:.16s">Fresh butcher cuts, Greek-style marinades, souvlaki, gyro meats, family packs, and special orders prepared for everyday dinners, weekend grilling, and celebrations.</p>
+          <div class="hero-actions reveal" style="--delay:.24s">
+            <a class="btn btn-primary" href="#contact">Place an Order</a>
+            <a class="btn btn-ghost" href="#contact">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal zoom" style="--delay:.32s">
+          <div>
+            <p class="panel-kicker">Fresh from the counter</p>
+            <p class="panel-title">Premium meats prepared with Greek flavor and old-school butcher care.</p>
+          </div>
+          <div>
+            <p class="panel-kicker">Shop for</p>
+            <div class="market-list" aria-label="Shop categories">
+              <span class="chip">Souvlaki</span>
+              <span class="chip">Gyro Meat</span>
+              <span class="chip">Lamb</span>
+              <span class="chip">Steaks</span>
+              <span class="chip">Chicken</span>
+              <span class="chip">Family Packs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><span></span></div>
+    </section>
+
+    <section class="stats" aria-label="Market statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat reveal"><span class="stat-number" data-counter="12000">0</span><span class="stat-label">Happy Customers</span></div>
+          <div class="stat reveal" style="--delay:.08s"><span class="stat-number" data-counter="45">0</span><span class="stat-label">Fresh Cuts</span></div>
+          <div class="stat reveal" style="--delay:.16s"><span class="stat-number" data-counter="18">0</span><span class="stat-label">Greek Specialties</span></div>
+          <div class="stat reveal" style="--delay:.24s"><span class="stat-number" data-counter="24">0</span><span class="stat-label">Years Serving</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Services</p>
+            <h2>Everything you want from a premium Greek meat market.</h2>
+          </div>
+          <p class="section-copy">Stop in for the weeknight basics, order ahead for a party, or ask the counter for a custom cut. We prepare meat the way families actually cook it.</p>
+        </div>
+        <div class="card-grid">
+          <article class="service-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M7 6h10"/><path d="M8 18h8"/><path d="M12 3v18"/></svg></div>
+            <h3>Fresh Butcher Counter</h3>
+            <p>Hand-selected beef, pork, poultry, and lamb cut fresh with the care of a true neighborhood butcher.</p>
+          </article>
+          <article class="service-card reveal" style="--delay:.06s">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Greek Marinades</h3>
+            <p>Lemon, oregano, garlic, olive oil, and house spice blends ready for the grill, oven, or rotisserie.</p>
+          </article>
+          <article class="service-card reveal" style="--delay:.12s">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div>
+            <h3>Custom Cuts</h3>
+            <p>Steaks, chops, roasts, skewers, ground blends, and special requests prepared exactly how you need them.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M12 12l8-5"/><path d="M12 12v9"/><path d="M12 12L4 7"/></svg></div>
+            <h3>Family Packs</h3>
+            <p>Value-focused bundles for busy households, weekend barbecues, and freezer stocking without sacrificing quality.</p>
+          </article>
+          <article class="service-card reveal" style="--delay:.06s">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div>
+            <h3>Catering Orders</h3>
+            <p>Large-format trays, marinated meats, skewers, and party-ready orders for holidays, baptisms, and gatherings.</p>
+          </article>
+          <article class="service-card reveal" style="--delay:.12s">
+            <div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+            <h3>Weekly Specials</h3>
+            <p>Fresh deals on customer favorites, seasonal cuts, grill-ready selections, and Greek market staples.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Why Choose Us</p>
+            <h2>Fresh meat, Greek flavor, and a counter that knows your order.</h2>
+          </div>
+          <p class="section-copy">Kostas Meat Market is built for people who care about what goes on the table: quality cuts, honest service, and food that tastes like home.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><h3>Butcher Quality</h3><p>Fresh cuts, careful trimming, and practical guidance from people who understand meat.</p></article>
+          <article class="feature-card reveal" style="--delay:.06s"><h3>Greek Specialties</h3><p>Marinated souvlaki, lamb, gyro-style favorites, sausages, and house-seasoned selections.</p></article>
+          <article class="feature-card reveal" style="--delay:.12s"><h3>Order Ahead</h3><p>Call in your weekend grill order, holiday list, or party trays and we will have them ready.</p></article>
+          <article class="feature-card reveal"><h3>Family Service</h3><p>Friendly counter help, honest recommendations, and portions that fit how your household eats.</p></article>
+          <article class="feature-card reveal" style="--delay:.06s"><h3>Fresh Every Week</h3><p>Rotating specials, seasonal cuts, and customer favorites prepared for quick pickup.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Featured Products</p>
+            <h2>Premium cuts and Greek favorites for every table.</h2>
+          </div>
+          <p class="section-copy">From steaks and chops to souvlaki and specialty trays, our counter is stocked for home cooking, grilling, and celebrations.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card reveal">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1551028150-64b9f398f678?auto=format&fit=crop&w=900&q=78" alt="Premium cuts of beef" />
+            <div class="product-body"><span class="product-tag">Beef</span><h3>Steaks & Roasts</h3><p>Prime cuts, ground blends, roasts, and grill-ready favorites cut to order.</p></div>
+          </article>
+          <article class="product-card reveal" style="--delay:.06s">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1524438418049-ab2acb7aa48f?auto=format&fit=crop&w=900&q=78" alt="Fresh pork cuts prepared for sale" />
+            <div class="product-body"><span class="product-tag">Pork</span><h3>Chops & Sausage</h3><p>Fresh chops, ribs, house sausages, and seasoned pork for family meals.</p></div>
+          </article>
+          <article class="product-card reveal" style="--delay:.12s">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=900&q=78" alt="Fresh poultry in a professional kitchen setting" />
+            <div class="product-body"><span class="product-tag">Poultry</span><h3>Chicken Souvlaki</h3><p>Fresh chicken, marinated skewers, cutlets, and oven-ready selections.</p></div>
+          </article>
+          <article class="product-card reveal" style="--delay:.18s">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=78" alt="Specialty smoked meat products" />
+            <div class="product-body"><span class="product-tag">Greek</span><h3>Lamb & Specialties</h3><p>Lamb, gyro-style meats, holiday orders, and Greek-inspired counter favorites.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Process</p>
+            <h2>Order the way you like to cook.</h2>
+          </div>
+          <p class="section-copy">Whether you walk in or call ahead, we keep the experience simple, fresh, and personal.</p>
+        </div>
+        <div class="process-track">
+          <div class="process-line" aria-hidden="true"></div>
+          <article class="step reveal"><div class="step-marker">01</div><h3>Choose Your Cuts</h3><p>Pick from the counter or tell us what you are cooking.</p></article>
+          <article class="step reveal" style="--delay:.06s"><div class="step-marker">02</div><h3>Add Greek Flavor</h3><p>Select a house marinade, spice blend, or classic seasoning.</p></article>
+          <article class="step reveal" style="--delay:.12s"><div class="step-marker">03</div><h3>Order Ahead</h3><p>Call or send a message for family packs, party trays, and special cuts.</p></article>
+          <article class="step reveal" style="--delay:.18s"><div class="step-marker">04</div><h3>Pick Up Fresh</h3><p>Your order is cut, packed, and ready when you arrive.</p></article>
+          <article class="step reveal" style="--delay:.24s"><div class="step-marker">05</div><h3>Cook & Share</h3><p>Grill, roast, celebrate, and come back for your next favorite.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Testimonials</p>
+            <h2>Loved by families, grill masters, and Greek food people.</h2>
+          </div>
+          <p class="section-copy">Customers come for the quality, then come back because the counter remembers how they like it cut.</p>
+        </div>
+        <div class="testimonial-wrap reveal zoom">
+          <article class="testimonial-card is-active">
+            <p class="testimonial-quote">"The marinated chicken souvlaki is the first thing my family asks for every weekend."</p>
+            <div class="testimonial-person"><span class="avatar"></span><span>Local Customer</span></div>
+          </article>
+          <article class="testimonial-card">
+            <p class="testimonial-quote">"They cut everything exactly how I want it, and the lamb is always fresh."</p>
+            <div class="testimonial-person"><span class="avatar"></span><span>Home Cook</span></div>
+          </article>
+          <article class="testimonial-card">
+            <p class="testimonial-quote">"We ordered trays for a family party and everything was seasoned, packed, and ready on time."</p>
+            <div class="testimonial-person"><span class="avatar"></span><span>Catering Customer</span></div>
+          </article>
+        </div>
+        <div class="testimonial-dots" aria-label="Testimonial controls">
+          <button type="button" class="is-active" aria-label="Show testimonial 1"></button>
+          <button type="button" aria-label="Show testimonial 2"></button>
+          <button type="button" aria-label="Show testimonial 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta parallax" data-speed="0.08">
+      <div class="container reveal">
+        <p class="section-label">Order fresh</p>
+        <h2>Ready for Your Next Greek Feast?</h2>
+        <p>Send your order, ask about today's specials, or call ahead for custom cuts and party-ready meat trays.</p>
+        <a class="btn btn-primary" href="#contact">Start an Order</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2>Tell us what you are cooking.</h2>
+          </div>
+          <p class="section-copy">Use the form for pickup orders, catering questions, special cuts, or today's fresh counter availability.</p>
+        </div>
+        <div class="contact-layout">
+          <aside class="contact-card reveal">
+            <p class="panel-kicker">Contact Details</p>
+            <p class="panel-title">Call ahead, order fresh, pick up easy.</p>
+            <div class="contact-list">
+              <div class="contact-item"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8 11.6a16 16 0 0 0 4.4 4.4l2.15-2.17a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z"/></svg></span><span>(555) 123-4567</span></div>
+              <div class="contact-item"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></span><span>orders@kostasmeatmarket.com</span></div>
+              <div class="contact-item"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Your local Greek meat market</span></div>
+            </div>
+          </aside>
+          <form class="contact-card form reveal" id="leadForm">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="orderType">Order Type</label>
+              <input id="orderType" name="order-type" type="text" placeholder="Pickup, catering, custom cut" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what meats you need, quantity, pickup day, and any marinade or cut preferences." required></textarea>
+            </div>
+            <div class="field full">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">KM</span>
+        <span>Kostas Meat Market</span>
+      </a>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="social" aria-label="Social media links">
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:24px;color:rgba(255,255,255,.58);font-size:.84rem;">© <span id="year"></span> Kostas Meat Market. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+    const hideLoader = () => $(".loader").classList.add("is-hidden");
+    document.addEventListener("DOMContentLoaded", () => setTimeout(hideLoader, 650));
+    window.addEventListener("load", () => setTimeout(hideLoader, 250));
+
+    $("#year").textContent = new Date().getFullYear();
+
+    const header = $(".site-header");
+    const menuToggle = $("#menuToggle");
+    const navLinks = $("#navLinks");
+
+    const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.classList.toggle("is-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    $$(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -50px 0px" });
+
+    $$(".reveal").forEach((el) => revealObserver.observe(el));
+
+    const formatCounter = (value) => {
+      if (value >= 1000000) return `${Math.round(value / 1000000)}M+`;
+      if (value >= 1000) return `${Math.round(value / 1000)}K+`;
+      return `${value}+`;
+    };
+
+    const animateCounter = (el) => {
+      const target = Number(el.dataset.counter);
+      const duration = 1700;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        el.textContent = formatCounter(Math.floor(target * eased));
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.55 });
+
+    $$("[data-counter]").forEach((counter) => counterObserver.observe(counter));
+
+    const parallaxEls = $$(".parallax");
+    let ticking = false;
+
+    const runParallax = () => {
+      const viewport = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const speed = Number(el.dataset.speed || 0.1);
+        if (rect.bottom >= 0 && rect.top <= viewport) {
+          const movement = (rect.top - viewport / 2) * speed;
+          el.style.transform = `translate3d(0, ${movement}px, 0)`;
+        }
+      });
+      ticking = false;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(runParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+    runParallax();
+
+    const testimonialCards = $$(".testimonial-card");
+    const testimonialDots = $$(".testimonial-dots button");
+    let testimonialIndex = 0;
+
+    const showTestimonial = (index) => {
+      testimonialIndex = index;
+      testimonialCards.forEach((card, i) => card.classList.toggle("is-active", i === index));
+      testimonialDots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+    };
+
+    testimonialDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => showTestimonial(index));
+    });
+
+    setInterval(() => {
+      showTestimonial((testimonialIndex + 1) % testimonialCards.length);
+    }, 5200);
+
+    $("#leadForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector("button");
+      const original = button.textContent;
+      button.textContent = "Message Ready";
+      button.style.background = "linear-gradient(135deg, #2f7d48, #1f5d36)";
+      setTimeout(() => {
+        button.textContent = original;
+        button.style.background = "";
+        event.currentTarget.reset();
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
